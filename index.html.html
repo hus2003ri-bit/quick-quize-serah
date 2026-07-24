@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع الاختبار الشامل في السيرة النبوية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1B2A4A;
+            --secondary: #C5A059;
+            --accent: #2E7D32;
+            --danger: #C62828;
+            --bg: #F4F6F9;
+            --card-bg: #FFFFFF;
+            --text-color: #2C3E50;
+            --text-muted: #6C757D;
+            --border-radius: 12px;
+            --shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding: 30px 15px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0F182B 100%);
+            color: #fff;
+            padding: 35px 25px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-bottom: 5px solid var(--secondary);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+
+        header p {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .dashboard {
+            background: var(--card-bg);
+            padding: 18px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: sticky;
+            top: 15px;
+            z-index: 100;
+        }
+
+        .dash-item {
+            text-align: center;
+        }
+
+        .dash-item .label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .dash-item .value {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 35px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .section-header i {
+            font-size: 20px;
+            color: var(--secondary);
+            background: var(--primary);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .section-header h2 {
+            font-size: 20px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid #EAEAEA;
+        }
+
+        .question-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 18px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .question-number {
+            background: var(--secondary);
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: #F9FAFC;
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 15px;
+            color: var(--text-color);
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        .option-btn:hover {
+            border-color: var(--secondary);
+            background: #FFFDF9;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary) !important;
+            background: #F0F4FA !important;
+        }
+
+        .option-btn.correct {
+            border-color: var(--accent) !important;
+            background: #E8F5E9 !important;
+            color: var(--accent) !important;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger) !important;
+            background: #FFEBEE !important;
+            color: var(--danger) !important;
+        }
+
+        .tf-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .tf-btn {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid #E2E8F0;
+            background: #F9FAFC;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tf-btn:hover { border-color: var(--secondary); }
+        .tf-btn.selected { border-color: var(--primary) !important; background: #F0F4FA !important; }
+        .tf-btn.correct { border-color: var(--accent) !important; background: #E8F5E9 !important; color: var(--accent) !important; }
+        .tf-btn.wrong { border-color: var(--danger) !important; background: #FFEBEE !important; color: var(--danger) !important; }
+
+        .matching-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .matching-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background: #F9FAFC;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .matching-text {
+            font-weight: 700;
+            color: var(--primary);
+            flex: 1;
+        }
+
+        .matching-select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #E2E8F0;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+            background: #fff;
+            color: var(--text-color);
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .feedback-box {
+            margin-top: 15px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-box.correct { display: flex; background: #E8F5E9; color: var(--accent); border: 1px solid #A5D6A7; }
+        .feedback-box.wrong { display: flex; background: #FFEBEE; color: var(--danger); border: 1px solid #EF9A9A; }
+
+        .result-card {
+            background: linear-gradient(135deg, #1B2A4A 0%, #0F182B 100%);
+            color: #fff;
+            padding: 35px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            border: 3px solid var(--secondary);
+            display: none;
+        }
+
+        .result-card h2 { color: var(--secondary); font-size: 32px; margin-bottom: 10px; }
+        .result-score { font-size: 48px; font-weight: 800; margin: 15px 0; color: #fff; }
+        .result-badge { display: inline-block; padding: 8px 25px; border-radius: 20px; font-size: 18px; font-weight: 700; background: var(--secondary); color: var(--primary); }
+
+        .action-bar {
+            text-align: center;
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(27,42,74,0.3);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            background: #2a3f6d;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            box-shadow: 0 4px 15px rgba(197,160,89,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: #b59049;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid #EAEAEA;
+        }
+
+        @media (max-width: 600px) {
+            .matching-row { flex-direction: column; align-items: stretch; }
+            .tf-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>اختبار تفاعلي شامل في السيرة النبوية</h1>
+        <p>أسئلة عشوائية متجددة | اختيار من متعدد - صواب وخطأ - سؤال التوصيل</p>
+    </header>
+
+    <div class="dashboard">
+        <div class="dash-item">
+            <div class="label">الأسئلة المُجابة</div>
+            <div class="value" id="answered-count">0 / 0</div>
+        </div>
+        <div class="dash-item">
+            <div class="label">حالة التسليم</div>
+            <div class="value" id="status-text" style="color: var(--secondary); font-size: 18px;">قيد الحل</div>
+        </div>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="quiz-body"></div>
+
+    <!-- Submit / Finalize Button -->
+    <div class="action-bar">
+        <button class="btn-action" id="submit-btn" onclick="calculateFinalScore()">
+            <i class="fa-solid fa-square-check"></i> إنهاء الاختبار واحتساب النتيجة النهائية
+        </button>
+        <button class="btn-action btn-secondary" onclick="generateQuiz()">
+            <i class="fa-solid fa-rotate-right"></i> إعادة خوض الاختبار (أسئلة جديدة)
+        </button>
+    </div>
+
+    <!-- Final Result Display Card -->
+    <div class="result-card" id="result-card">
+        <h2>النتيجة النهائية للاختبار</h2>
+        <div class="result-score" id="final-score-text">0 / 0</div>
+        <div class="result-badge" id="final-badge">ممتاز</div>
+        <p style="margin-top: 15px; font-size: 16px; color: #ddd;" id="final-message"></p>
+    </div>
+
+    <footer>
+        تطوير الطالب حسين تطوير موقع الاختبارات التعليمية التفاعلية © 2026
+    </footer>
+</div>
+
+<script>
+    const mcqBank = [
+        {
+            q: "يُعرف مفهوم 'السيرة' في الاصطلاح الخاص بأنه:",
+            options: ["الطريقة والسنة والهيئة.", "ترجمة حياة أي شخص أو تاريخ حياته بوجه عام.", "ترجمة حياة النبي ﷺ من الميلاد إلى الوفاة.", "الغزوات والمعارك التي خاضها المسلمون فقط."],
+            correct: 2
+        },
+        {
+            q: "قال بعض النقاد الغربيين عن النبي ﷺ: 'إن محمداً عليه الصلاة والسلام هو الوحيد الذي ولد على ضوء الشمس'، ويُشير هذا إلى ميزة:",
+            options: ["الشمول.", "الصحة والتصحيح.", "الإنسانية.", "الوضوح."],
+            correct: 3
+        },
+        {
+            q: "يعتبر المصدر الذي ينقل ملامح السيرة النبوية والمبادئ العامة دون الخوض في تفاصيل الجزئيات والوقائع هو:",
+            options: ["كتب السيرة والتاريخ.", "القرآن الكريم.", "السنة النبوية والكتب التسعة.", "كتب الشعر العربي المعاصر."],
+            correct: 1
+        },
+        {
+            q: "الحكمة الرئيسية من كفالة 'أبي طالب' للنبي ﷺ وحرمانه من عاطفة الأبوين ونشأته يتيماً هي:",
+            options: ["ألا تكون للخصوم شبهة في أن دعوته كانت بتوجيه أو إرشاد من أبيه أو جده.", "ليتفرغ لرعي أغنام قريش بأجر.", "ليتعلم مهنة التجارة في الشام فقط.", "لعدم وجود أقرباء آخرين يكفلونه."],
+            correct: 0
+        },
+        {
+            q: "الموقف الذي تجسدت فيه عصمة الله عز وجل لنبيه ﷺ في شبابه وقبل بعثته كان عند:",
+            options: ["سفره مع عمه أبي طالب إلى الشام.", "عزمه على سماع الغناء والمزامير في مكة فضرب الله على أذنه.", "مشاركته في حلف الفضول.", "تجارته بمال خديجة رضي الله عنها."],
+            correct: 1
+        },
+        {
+            q: "أول من أرضعت النبي ﷺ بعد أمه ثويبة هي مولاة:",
+            options: ["أبي لهب.", "أبي طالب.", "العباس بن عبد المطلب.", "حمزة بن عبد المطلب."],
+            correct: 0
+        },
+        {
+            q: "وقع حادث شق الصدر الأول للنبي ﷺ وهو في ديار بني سعد عند مرضعته:",
+            options: ["أم أيمن.", "حليمة السعدية.", "ثويبة.", "شفاء أم عبد الرحمن."],
+            correct: 1
+        },
+        {
+            q: "كان عمر النبي ﷺ عندما توفيت أمه آمنة بنت وهب في 'الأبواء':",
+            options: ["4 سنوات.", "6 سنوات.", "8 سنوات.", "12 سنة."],
+            correct: 1
+        },
+        {
+            q: "الراهب الذي رأى علامات النبوة في النبي ﷺ أثناء سفره للشام مع عمه هو:",
+            options: ["ورقة بن نوفل.", "بحيرى الراهب.", "عداس.", "سلمان الفارسي."],
+            correct: 1
+        },
+        {
+            q: "أول أركان بناء الدولة الإسلامية في المدينة المنورة بعد الهجرة هو:",
+            options: ["المؤاخاة بين المهاجرين والأنصار.", "بناء المسجد النبوي.", "كتابة الوثيقة (الدستور).", "إعداد الجيش."],
+            correct: 1
+        }
+    ];
+
+    const tfBank = [
+        {
+            q: "السيرة النبوية هي المعيار الدقيق الذي يُقاس به مدى التزام الأمة بإسلامها أو بعدها عنه.",
+            correct: true,
+            exp: ""
+        },
+        {
+            q: "تختلف سيرة النبي ﷺ عن سير الأنبياء السابقين كعيسى وموسى عليهما السلام في أنها لم تُنقل بأسانيد وقواعد الجرح والتعديل.",
+            correct: false,
+            exp: "التصحيح: سيرة النبي ﷺ هي أصح سيرة دُوّنت بالأسانيد وقواعد الجرح والتعديل."
+        },
+        {
+            q: "تُعتبر أشعار حسان بن ثابت وعبد الله بن رواحة مصدراً أساسياً ومستقلاً لمعرفة أحكام ومراحل السيرة النبوية.",
+            correct: false,
+            exp: "التصحيح: كتب الشعر هي مصدر استئناسي ومساند للتعرف على بيئة الدعوة والروح المعنوية."
+        },
+        {
+            q: "أقر النبي ﷺ حلف الفضول بعد الإسلام وأثنى عليه لأنه قام على نصرة المظلوم.",
+            correct: true,
+            exp: ""
+        },
+        {
+            q: "كانت زيارة النبي ﷺ لقبر أمه بعد البعثة دليلاً على مشروعية زيارة القبور للتذكر والاعتبار.",
+            correct: true,
+            exp: ""
+        },
+        {
+            q: "استمرت الدعوة السرية في مكة المكرمة لمدة خمس سنوات قبل الجهر بها.",
+            correct: false,
+            exp: "التصحيح: استمرت الدعوة السرية لمدة ثلاث سنوات فقط."
+        },
+        {
+            q: "كانت بيعة العقبة الأولى هي البيعة التي تم فيها الاتفاق على القتال والنصرة.",
+            correct: false,
+            exp: "التصحيح: بيعة العقبة الثانية هي التي سميت بيعة الحرب والتضامن والنصرة."
+        },
+        {
+            q: "أشار سلمان الفارسي رضي الله عنه على النبي ﷺ بحفر الخندق في غزوة الأحزاب.",
+            correct: true,
+            exp: ""
+        }
+    ];
+
+    const matchingBank = [
+        {
+            title: "سؤال التوصيل الأول: طابق بين المفاهيم وحِكَمها من السيرة",
+            items: [
+                { left: "رعي الغنم", right: "الصبر والحلم والاعتماد على النفس", options: ["الصبر والحلم والاعتماد على النفس", "الوقاية من الشبهات والتبعية", "السمعة المهنية والأمانة", "التفكير والتأمل والبعد عن الجاهلية"] },
+                { left: "اليتَم المبكر", right: "الوقاية من الشبهات والتبعية", options: ["الصبر والحلم والاعتماد على النفس", "الوقاية من الشبهات والتبعية", "السمعة المهنية والأمانة", "التفكير والتأمل والبعد عن الجاهلية"] },
+                { left: "التجارة بمال خديجة", right: "السمعة المهنية والأمانة", options: ["الصبر والحلم والاعتماد على النفس", "الوقاية من الشبهات والتبعية", "السمعة المهنية والأمانة", "التفكير والتأمل والبعد عن الجاهلية"] },
+                { left: "الخلوة في غار حراء", right: "التفكير والتأمل والبعد عن الجاهلية", options: ["الصبر والحلم والاعتماد على النفس", "الوقاية من الشبهات والتبعية", "السمعة المهنية والأمانة", "التفكير والتأمل والبعد عن الجاهلية"] }
+            ]
+        },
+        {
+            title: "سؤال التوصيل الثاني: طابق بين مصادر السيرة ودورها المعرفي",
+            items: [
+                { left: "القرآن الكريم", right: "المصدر الأساسي الكلي لملامح السيرة", options: ["المصدر الأساسي الكلي لملامح السيرة", "المصدر التفصيلي للأحكام والغزوات", "المصدر الزمني الميداني المباشر", "تصوير بيئة الدعوة والروح المعنوية"] },
+                { left: "كتب السنة الصحيحة", right: "المصدر التفصيلي للأحكام والغزوات", options: ["المصدر الأساسي الكلي لملامح السيرة", "المصدر التفصيلي للأحكام والغزوات", "المصدر الزمني الميداني المباشر", "تصوير بيئة الدعوة والروح المعنوية"] },
+                { left: "كتب مغازي ابن إسحاق", right: "المصدر الزمني الميداني المباشر", options: ["المصدر الأساسي الكلي لملامح السيرة", "المصدر التفصيلي للأحكام والغزوات", "المصدر الزمني الميداني المباشر", "تصوير بيئة الدعوة والروح المعنوية"] },
+                { left: "شعر حسان بن ثابت", right: "تصوير بيئة الدعوة والروح المعنوية", options: ["المصدر الأساسي الكلي لملامح السيرة", "المصدر التفصيلي للأحكام والغزوات", "المصدر الزمني الميداني المباشر", "تصوير بيئة الدعوة والروح المعنوية"] }
+            ]
+        }
+    ];
+
+    let currentQuizQuestions = { mcq: [], tf: [], matching: null };
+    let userSelections = {};
+    let totalQuestionsCount = 0;
+    let isSubmitted = false;
+
+    function shuffle(array) {
+        let arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function generateQuiz() {
+        userSelections = {};
+        isSubmitted = false;
+        document.getElementById('result-card').style.display = 'none';
+        document.getElementById('status-text').textContent = 'قيد الحل';
+        document.getElementById('status-text').style.color = 'var(--secondary)';
+
+        const selectedMCQ = shuffle(mcqBank).slice(0, 5);
+        const selectedTF = shuffle(tfBank).slice(0, 4);
+        const selectedMatching = shuffle(matchingBank)[0];
+
+        currentQuizQuestions = { mcq: selectedMCQ, tf: selectedTF, matching: selectedMatching };
+        totalQuestionsCount = selectedMCQ.length + selectedTF.length + selectedMatching.items.length;
+
+        renderQuiz();
+        updateDashboard();
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-body');
+        let html = '';
+        let qIndex = 1;
+
+        // Render MCQ
+        html += `<div class="section-header"><i class="fa-solid fa-list-check"></i><h2>أولاً: أسئلة الاختيار من متعدد</h2></div>`;
+        currentQuizQuestions.mcq.forEach((qObj, idx) => {
+            let qNum = qIndex++;
+            html += `
+            <div class="question-card" id="qcard-${qNum}">
+                <div class="question-title">
+                    <span class="question-number">${qNum}</span>
+                    <span>${qObj.q}</span>
+                </div>
+                <div class="options-grid">
+                    ${qObj.options.map((opt, oIdx) => `
+                        <button class="option-btn" id="btn-${qNum}-${oIdx}" onclick="selectMCQOption(${qNum}, ${oIdx})">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="feedback-box" id="feedback-${qNum}"></div>
+            </div>`;
+        });
+
+        // Render True/False
+        html += `<div class="section-header"><i class="fa-solid fa-circle-check"></i><h2>ثانياً: أسئلة الصواب والخطأ</h2></div>`;
+        currentQuizQuestions.tf.forEach((qObj, idx) => {
+            let qNum = qIndex++;
+            html += `
+            <div class="question-card" id="qcard-${qNum}">
+                <div class="question-title">
+                    <span class="question-number">${qNum}</span>
+                    <span>${qObj.q}</span>
+                </div>
+                <div class="tf-container">
+                    <button class="tf-btn" id="btn-${qNum}-true" onclick="selectTFOption(${qNum}, true)">
+                        <i class="fa-solid fa-check"></i> صواب
+                    </button>
+                    <button class="tf-btn" id="btn-${qNum}-false" onclick="selectTFOption(${qNum}, false)">
+                        <i class="fa-solid fa-xmark"></i> خطأ
+                    </button>
+                </div>
+                <div class="feedback-box" id="feedback-${qNum}"></div>
+            </div>`;
+        });
+
+        // Render Matching (التوصيل)
+        html += `<div class="section-header"><i class="fa-solid fa-link"></i><h2>ثالثاً: سؤال التوصيل التفاعلي</h2></div>`;
+        html += `
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">${qIndex}</span>
+                <span>${currentQuizQuestions.matching.title}</span>
+            </div>
+            <div class="matching-grid">
+                ${currentQuizQuestions.matching.items.map((mItem, mIdx) => {
+                    let subQNum = qIndex + mIdx;
+                    let shuffledOpts = shuffle(mItem.options);
+                    return `
+                    <div class="matching-row" id="qcard-${subQNum}">
+                        <div class="matching-text">${mItem.left}</div>
+                        <i class="fa-solid fa-arrow-left-long" style="color: var(--secondary);"></i>
+                        <select class="matching-select" id="select-${subQNum}" onchange="selectMatchingOption(${subQNum}, this.value)">
+                            <option value="">-- اختر الإجابة المناسبة --</option>
+                            ${shuffledOpts.map(o => `<option value="${o}">${o}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="feedback-box" id="feedback-${subQNum}"></div>
+                    `;
+                }).join('')}
+            </div>
+        </div>`;
+
+        container.innerHTML = html;
+    }
+
+    function selectMCQOption(qNum, oIdx) {
+        if (isSubmitted) return;
+        userSelections[qNum] = oIdx;
+
+        const card = document.getElementById(`qcard-${qNum}`);
+        card.querySelectorAll('.option-btn').forEach((btn, idx) => {
+            if (idx === oIdx) btn.classList.add('selected');
+            else btn.classList.remove('selected');
+        });
+
+        updateDashboard();
+    }
+
+    function selectTFOption(qNum, boolVal) {
+        if (isSubmitted) return;
+        userSelections[qNum] = boolVal;
+
+        const btnTrue = document.getElementById(`btn-${qNum}-true`);
+        const btnFalse = document.getElementById(`btn-${qNum}-false`);
+
+        if (boolVal === true) {
+            btnTrue.classList.add('selected');
+            btnFalse.classList.remove('selected');
+        } else {
+            btnFalse.classList.add('selected');
+            btnTrue.classList.remove('selected');
+        }
+
+        updateDashboard();
+    }
+
+    function selectMatchingOption(subQNum, val) {
+        if (isSubmitted) return;
+        if (val === "") {
+            delete userSelections[subQNum];
+        } else {
+            userSelections[subQNum] = val;
+        }
+        updateDashboard();
+    }
+
+    function updateDashboard() {
+        let answered = Object.keys(userSelections).length;
+        document.getElementById('answered-count').textContent = `${answered} / ${totalQuestionsCount}`;
+    }
+
+    function calculateFinalScore() {
+        if (isSubmitted) return;
+        isSubmitted = true;
+
+        document.getElementById('status-text').textContent = 'تم التسليم والتقييم';
+        document.getElementById('status-text').style.color = 'var(--accent)';
+
+        let correctCount = 0;
+        let qIndex = 1;
+
+        // Grade MCQ
+        currentQuizQuestions.mcq.forEach((qObj) => {
+            let qNum = qIndex++;
+            let userSel = userSelections[qNum];
+            const feedback = document.getElementById(`feedback-${qNum}`);
+
+            qObj.options.forEach((_, oIdx) => {
+                const btn = document.getElementById(`btn-${qNum}-${oIdx}`);
+                btn.disabled = true;
+                btn.classList.remove('selected');
+
+                if (oIdx === qObj.correct) {
+                    btn.classList.add('correct');
+                } else if (userSel === oIdx && oIdx !== qObj.correct) {
+                    btn.classList.add('wrong');
+                }
+            });
+
+            if (userSel === qObj.correct) {
+                correctCount++;
+                feedback.className = 'feedback-box correct';
+                feedback.innerHTML = '<i class="fa-solid fa-circle-check"></i> إجابة صحيحة!';
+            } else {
+                feedback.className = 'feedback-box wrong';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> إجابة خاطئة! الإجابة الصحيحة هي: (${qObj.options[qObj.correct]})`;
+            }
+        });
+
+        // Grade True/False
+        currentQuizQuestions.tf.forEach((qObj) => {
+            let qNum = qIndex++;
+            let userSel = userSelections[qNum];
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            const btnTrue = document.getElementById(`btn-${qNum}-true`);
+            const btnFalse = document.getElementById(`btn-${qNum}-false`);
+
+            btnTrue.disabled = true;
+            btnFalse.disabled = true;
+            btnTrue.classList.remove('selected');
+            btnFalse.classList.remove('selected');
+
+            if (qObj.correct === true) btnTrue.classList.add('correct');
+            else btnFalse.classList.add('correct');
+
+            if (userSel !== undefined && userSel !== qObj.correct) {
+                if (userSel === true) btnTrue.classList.add('wrong');
+                else btnFalse.classList.add('wrong');
+            }
+
+            if (userSel === qObj.correct) {
+                correctCount++;
+                feedback.className = 'feedback-box correct';
+                feedback.innerHTML = '<i class="fa-solid fa-circle-check"></i> إجابة صحيحة!';
+            } else {
+                feedback.className = 'feedback-box wrong';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> إجابة خاطئة! ${qObj.exp ? qObj.exp : ''}`;
+            }
+        });
+
+        // Grade Matching
+        currentQuizQuestions.matching.items.forEach((mItem, mIdx) => {
+            let subQNum = qIndex + mIdx;
+            let userSel = userSelections[subQNum];
+            const selectElem = document.getElementById(`select-${subQNum}`);
+            const feedback = document.getElementById(`feedback-${subQNum}`);
+
+            selectElem.disabled = true;
+
+            if (userSel === mItem.right) {
+                correctCount++;
+                selectElem.style.borderColor = 'var(--accent)';
+                selectElem.style.background = '#E8F5E9';
+                feedback.className = 'feedback-box correct';
+                feedback.innerHTML = '<i class="fa-solid fa-circle-check"></i> توصيل صحيح!';
+            } else {
+                selectElem.style.borderColor = 'var(--danger)';
+                selectElem.style.background = '#FFEBEE';
+                feedback.className = 'feedback-box wrong';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> توصيل خاطئ! التوصيل الصحيح هو: (${mItem.right})`;
+            }
+        });
+
+        // Calculate final percentages
+        let perc = Math.round((correctCount / totalQuestionsCount) * 100);
+
+        const resultCard = document.getElementById('result-card');
+        const scoreText = document.getElementById('final-score-text');
+        const badge = document.getElementById('final-badge');
+        const msg = document.getElementById('final-message');
+
+        scoreText.textContent = `${correctCount} من ${totalQuestionsCount} (${perc}%)`;
+
+        if (perc >= 90) {
+            badge.textContent = 'ممتاز جـداً 🌟';
+            badge.style.background = '#2E7D32';
+            msg.textContent = 'أحسنت! إلمامك بالسيرة النبوية ممتاز وشامل للغاية.';
+        } else if (perc >= 75) {
+            badge.textContent = 'جيد جـداً 👍';
+            badge.style.background = '#C5A059';
+            msg.textContent = 'أداء رائع! لديك استيعاب قوي لمعظم أحداث وحِكم السيرة النبوية.';
+        } else if (perc >= 50) {
+            badge.textContent = 'مقبول 💡';
+            badge.style.background = '#EF6C00';
+            msg.textContent = 'نتيجة حسنة، ويمكنك مراجعة بعض المحطات وإعادة الاختبار لرفع الدرجة.';
+        } else {
+            badge.textContent = 'يحتاج لمراجعة 📖';
+            badge.style.background = '#C62828';
+            msg.textContent = 'ننصحك بمراجعة مادة السيرة النبوية ثم خوض الاختبار العشوائي مرة أخرى.';
+        }
+
+        resultCard.style.display = 'block';
+        resultCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.onload = generateQuiz;
+</script>
+
+</body>
+</html>
